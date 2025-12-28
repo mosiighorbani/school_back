@@ -11,6 +11,10 @@ from flask_cors import CORS
 
 
 
+
+
+
+
 app = Flask(__name__)
 
 app.config.from_object(Developement)
@@ -83,6 +87,10 @@ def revoked_token_callback(jwt_header, jwt_payload):
     )
     
     
+    
+    
+    
+    
 @app.route('/')
 def index():
     return jsonify({
@@ -90,6 +98,19 @@ def index():
         "developer" : "mosiweb",
         "year": "2026"
     })
+
+
+
+# ===============================================================================================
+# API Blueprints
+# ===============================================================================================
+from auth.resources import auth
+
+
+api.register_blueprint(auth)
+
+
+
 
 
 if __name__ == '__main__':
